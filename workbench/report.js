@@ -140,9 +140,12 @@
       design_table: (ctx.designRows && ctx.designRows.length)
         ? tableXml(['方案参数', '设定值'], ctx.designRows) : '',
     };
+    // 表格占位符必须替换整个段落，避免把 w:tbl 嵌套进 w:p 导致文档损坏
     Object.keys(special).forEach(key => {
+      const paraRe = new RegExp('<w:p\\b[^>]*>(?:(?!<\\/w:p>)[\\s\\S])*?\\{\\{\\s*' + key + '\\s*\\}\\}(?:(?!<\\/w:p>)[\\s\\S])*?<\\/w:p>', 'g');
+      xml = xml.replace(paraRe, special[key]);
       const re = new RegExp('\\{\\{\\s*' + key + '\\s*\\}\\}', 'g');
-      xml = xml.replace(re, special[key]);
+      xml = xml.replace(re, '');
     });
     Object.keys(ctx || {}).forEach(key => {
       if (key === 'results_table' || key === 'design_table') return;
