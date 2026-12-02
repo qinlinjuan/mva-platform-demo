@@ -182,7 +182,8 @@ footer .fl{font-weight:600;color:var(--ink-2);margin-bottom:6px}
       <a href="#team">专家团</a>
       <a href="#version">版本归档</a>
       <a href="#links">相关链接</a>
-      <a class="live" href="https://qinlinjuan.github.io/mva-platform-demo/" target="_blank" rel="noopener">打开演示站 ↗</a>
+      <a href="https://qinlinjuan.github.io/mva-platform-demo/" target="_blank" rel="noopener">打开演示站 ↗</a>
+      <a class="live" href="workbench/" target="_blank" rel="noopener">真实数据工作台 ↗</a>
     </nav>
   </div>
 </div>
@@ -196,7 +197,8 @@ footer .fl{font-weight:600;color:var(--ink-2);margin-bottom:6px}
       <span>IVDR (EU 2017/746)</span><span>NMPA / CMDE</span><span>CLSI EP 系列</span><span>确定性计算</span><span>可复现可审计</span>
     </div>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="https://qinlinjuan.github.io/mva-platform-demo/" target="_blank" rel="noopener">▶ 在线演示（脱敏版）</a>
+      <a class="btn btn-primary" href="workbench/" target="_blank" rel="noopener">▲ 上传真实数据（本地处理）</a>
+      <a class="btn btn-ghost" href="https://qinlinjuan.github.io/mva-platform-demo/" target="_blank" rel="noopener">▶ 在线演示（脱敏版）</a>
       <a class="btn btn-ghost" href="#deliver">查看交付形态 ↓</a>
     </div>
     <div class="share-line">分享本页 · 直接复制下方链接或扫码转发 <button class="copy-btn" onclick="copyLink()">复制分享链接</button></div>
@@ -280,6 +282,10 @@ footer .fl{font-weight:600;color:var(--ink-2);margin-bottom:6px}
       <div class="flow-step"><div class="fs-n">4</div><div class="fs-t">报告</div><div class="fs-d">Word 报告，含"数据来源与整理"章节</div></div>
     </div>
     <div class="note" style="margin-top:16px">PDF 与图片识别为<strong>可选依赖</strong>：未安装 pdfplumber / pytesseract 时，系统返回明确的安装提示并跳过该格式，不影响其他格式与整体流程。图片识别需本机安装 Tesseract 引擎及中文语言包。</div>
+    <div style="margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <a href="workbench/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:#fff;text-decoration:none;border-radius:9px;padding:10px 18px;font-size:13px;font-weight:500">打开真实数据工作台 →</a>
+      <span style="font-size:12px;color:var(--ink-3)">上传 Excel / CSV / Word / TXT / JSON，浏览器本地识别、统计、判定并下载 CSV 结果</span>
+    </div>
   </div>
 </section>
 
@@ -358,6 +364,7 @@ python3 cli.py --name <span class="st">"环孢霉素测定试剂盒"</span> \
 <section id="links">
   <div class="sec-h"><span class="no">07</span><h2>相关链接</h2><span class="desc">点击直接访问</span></div>
   <div class="links">
+    <a class="link-row" href="workbench/" target="_blank" rel="noopener"><div class="li">▲</div><div class="lc"><div class="lt">真实数据工作台（推荐 · 数据本地处理）</div><div class="lu">https://qinlinjuan.github.io/mva-platform-demo/workbench/</div></div><div class="la">↗</div></a>
     <a class="link-row" href="https://qinlinjuan.github.io/mva-platform-demo/" target="_blank" rel="noopener"><div class="li">▶</div><div class="lc"><div class="lt">在线演示站（公开 · 脱敏）</div><div class="lu">https://qinlinjuan.github.io/mva-platform-demo/</div></div><div class="la">↗</div></a>
     <a class="link-row" href="https://github.com/qinlinjuan/mva-platform-demo" target="_blank" rel="noopener"><div class="li">⌂</div><div class="lc"><div class="lt">公开演示仓库</div><div class="lu">https://github.com/qinlinjuan/mva-platform-demo</div></div><div class="la">↗</div></a>
     <div class="link-row" style="cursor:default;opacity:.8"><div class="li">◈</div><div class="lc"><div class="lt">方法学验证 Agent v1.0 · Release</div><div class="lu">方法学验证 Agent v1.0 Release（内部私有仓库 · 链接不公开）</div></div><div class="la" style="font-size:11px;white-space:nowrap">内部</div></div>
