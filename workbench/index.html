@@ -132,7 +132,8 @@ code{font-family:"Cascadia Code",Consolas,monospace;font-size:11.5px;background:
 
     <h3 style="font-size:13px;margin:18px 0 10px">列映射与接受标准</h3>
     <div class="form-grid" id="mapFields"></div>
-    <div class="row"><button class="btn2 primary" id="btnRun">运行统计分析与判定 →</button></div>
+    <div class="row"><button class="btn2 primary" id="btnRun">运行统计分析与判定 →</button><span id="runHint" style="font-size:11.5px;color:var(--ink-3)">系统会按表头自动匹配列，请确认后再运行</span></div>
+    <div id="runMsg"></div>
   </div>
 
   <div class="panel" id="panelResult" style="display:none">
@@ -438,6 +439,7 @@ function setPrepared(sheets,label){
   html+='</tbody></table>';
   $('inspectResult').innerHTML='<div class="msg ok">识别完成。可进入分析配置，也可直接粘贴数据单独分析。</div>'+html;
   $('btnInspect').disabled=false; $('btnToAnalysis').disabled=false;
+  if($('analysisType')) refreshColumnOptions();
 }
 
 $('drop').onclick=()=>$('file').click();
@@ -483,12 +485,34 @@ function currentHeaders(){
   const rows=currentRows();
   return rows&&rows.length?rows[0].map((h,i)=>String(h||('列'+(i+1))).trim()):[];
 }
+const COLUMN_HINTS={
+  precision:{group:['点位','浓度点','水平','level','point','c1','c2','qcl','qcm','qch'],value:['测试结果','测量值','测定值','结果','result','measured','calculated']},
+  linearity:{x:['标称','理论','nominal','target','浓度'],y:['测量结果','测试结果','测量值','测定值','result','measured']},
+  method_comparison:{x:['比对方法','参考方法','参考','reference','常规'],y:['待评方法','候选方法','待评','candidate','新方法']},
+  trueness:{y:['测量结果','测试结果','测量值','测定值','result','measured']},
+  recovery:{x:['理论','加标','expected','target'],y:['实测','测量结果','测试结果','measured']},
+  lod:{x:['空白','blank'],y:['低浓度','low']},
+  interference:{x:['对照','control'],y:['干扰','test']}
+};
+function guessColumn(headers,hints,fallback){
+  for(const h of hints||[]){ const i=headers.findIndex(x=>norm(x).includes(norm(h))); if(i>=0) return i; }
+  return fallback;
+}
+function autoMapColumns(){
+  const headers=currentHeaders(); const def=ANALYSIS_DEFS[state.analysisType];
+  const hints=COLUMN_HINTS[state.analysisType]||{};
+  def.columns.forEach((c,i)=>{
+    const sel=$('m_'+c.id); if(!sel||!headers.length) return;
+    sel.value=String(guessColumn(headers,hints[c.id]||[],Math.min(i,headers.length-1)));
+  });
+}
 function refreshColumnOptions(){
   const headers=currentHeaders();
   ANALYSIS_DEFS[state.analysisType].columns.forEach(c=>{
     const sel=$('m_'+c.id); if(!sel) return;
     sel.innerHTML=headers.length?headers.map((h,i)=>'<option value="'+i+'">'+h+'</option>').join(''):'<option value="">无可用列</option>';
   });
+  autoMapColumns();
 }
 document.querySelectorAll('input[name="sourceMode"]').forEach(r=>r.onchange=refreshColumnOptions);
 $('btnUseStandalone').onclick=()=>{
@@ -534,46 +558,60 @@ function colNum(idx){ return colValues(idx).map(v=>Number(String(v).replace(/,/g
 function mapIdx(id){ const el=$('m_'+id); return el&&el.value!==''?Number(el.value):null; }
 
 function resultTable(headers,rows){ return {headers,rows}; }
+function showRunError(msg){
+  const box=$('runMsg');
+  if(box){ box.innerHTML='<div class="msg err">'+msg+'</div>'; if(box.scrollIntoView) box.scrollIntoView({behavior:'smooth',block:'center'}); }
+  if($('runHint')) $('runHint').textContent='未执行：请检查数据与列映射';
+}
+function colName(id){ const i=mapIdx(id); const h=currentHeaders(); return i!=null&&h[i]?h[i]:'未选择'; }
 $('btnRun').onclick=()=>{
-  const def=ANALYSIS_DEFS[state.analysisType]; const d=readDesign();
-  let result=null, table={headers:[],rows:[]};
-  if(state.analysisType==='precision'){
-    const groups={}; const g=colText(mapIdx('group')), v=colNum(mapIdx('value'));
-    if(!g.length||!v.length){ $('designSummary').style.display='block'; $('designSummary').textContent='请指定有效的点位列与结果列'; return; }
-    for(let i=0;i<Math.min(g.length,v.length);i++) (groups[g[i]]=groups[g[i]]||[]).push(v[i]);
-    result=Stats.precision(groups);
-    table=resultTable(['点位','n','均值','SD','CV%'],Object.entries(result.levels).map(([k,x])=>[k,x.n,x.mean,x.sd,x.cv_pct]));
-  } else if(state.analysisType==='linearity'){
-    result=Stats.linearity(colNum(mapIdx('x')),colNum(mapIdx('y')));
-    if(result.error){ $('designSummary').style.display='block'; $('designSummary').textContent=result.error; return; }
-    const l=result.linear; table=resultTable(['指标','数值'],[['样本数',l.n],['斜率',l.slope],['截距',l.intercept],['R²',l.r_squared]]);
-  } else if(state.analysisType==='method_comparison'){
-    result=Stats.deming(colNum(mapIdx('x')),colNum(mapIdx('y')));
-    if(result.error){ $('designSummary').style.display='block'; $('designSummary').textContent=result.error; return; }
-    table=resultTable(['指标','数值'],[['样本数',result.n],['斜率',result.result.slope],['截距',result.result.intercept],['相对偏倚%',result.mean_bias_pct],['Pearson r',result.pearson_r],['LoA 下限',result.bland_altman.loa_lower],['LoA 上限',result.bland_altman.loa_upper]]);
-  } else if(state.analysisType==='trueness'){
-    result=Stats.trueness(colNum(mapIdx('y')),num(d.target,0));
-    if(result.error){ $('designSummary').style.display='block'; $('designSummary').textContent=result.error; return; }
-    table=resultTable(['指标','数值'],[['n',result.n],['均值',result.mean],['SD',result.sd],['靶值',result.target],['偏倚',result.bias],['相对偏倚%',result.bias_pct],['t 统计量',result.t_statistic]]);
-  } else if(state.analysisType==='recovery'){
-    result=Stats.recovery(colNum(mapIdx('y')),colNum(mapIdx('x')));
-    if(result.error){ $('designSummary').style.display='block'; $('designSummary').textContent=result.error; return; }
-    table=resultTable(['序号','回收率%'],result.recovery_pct_each.map((v,i)=>[i+1,v]));
-    table.rows.push(['平均回收率%',result.mean_recovery_pct]);
-  } else if(state.analysisType==='lod'){
-    result=Stats.lobLodLoq(colNum(mapIdx('x')),colNum(mapIdx('y')),num(d.lowLevel,0),num(d.teGoal,.2));
-    if(result.error){ $('designSummary').style.display='block'; $('designSummary').textContent=result.error; return; }
-    table=resultTable(['指标','数值'],[['空白均值',result.blank_mean],['空白SD',result.blank_sd],['LoB',result.LoB],['低浓度均值',result.low_mean],['低浓度SD',result.low_sd],['LoD',result.LoD],['低浓度检出率',result.detection_rate_at_low],['总误差%',result.total_error_pct],['LoQ 估算',result.LoQ_estimate]]);
-  } else if(state.analysisType==='interference'){
-    result=Stats.interference(colNum(mapIdx('y')),colNum(mapIdx('x')));
-    if(result.error){ $('designSummary').style.display='block'; $('designSummary').textContent=result.error; return; }
-    table=resultTable(['指标','数值'],[['对照均值',result.control_mean],['干扰样本均值',result.test_mean],['干扰率%',result.interference_pct],['绝对偏倚',result.absolute_bias]]);
+  try{
+    if($('runMsg')) $('runMsg').innerHTML='';
+    if($('runHint')) $('runHint').textContent='系统会按表头自动匹配列，请确认后再运行';
+    const rows=currentRows();
+    if(!rows||rows.length<2){ showRunError('当前没有可用数据。请先上传或粘贴数据，并在“数据来源”中选择正确的数据表。'); return; }
+    const def=ANALYSIS_DEFS[state.analysisType]; const d=readDesign();
+    let result=null, table={headers:[],rows:[]};
+    if(state.analysisType==='precision'){
+      const groups={}; const g=colText(mapIdx('group')), v=colNum(mapIdx('value'));
+      if(!g.length||!v.length){ showRunError('列映射不正确：当前点位列=“'+colName('group')+'”，结果列=“'+colName('value')+'”。请选择文本型点位列和数值型结果列。'); return; }
+      for(let i=0;i<Math.min(g.length,v.length);i++) (groups[g[i]]=groups[g[i]]||[]).push(v[i]);
+      result=Stats.precision(groups);
+      table=resultTable(['点位','n','均值','SD','CV%'],Object.entries(result.levels).map(([k,x])=>[k,x.n,x.mean,x.sd,x.cv_pct]));
+    } else if(state.analysisType==='linearity'){
+      result=Stats.linearity(colNum(mapIdx('x')),colNum(mapIdx('y')));
+      if(result.error){ showRunError(result.error+' 当前标称浓度列=“'+colName('x')+'”，测量结果列=“'+colName('y')+'”。'); return; }
+      const l=result.linear; table=resultTable(['指标','数值'],[['样本数',l.n],['斜率',l.slope],['截距',l.intercept],['R²',l.r_squared]]);
+    } else if(state.analysisType==='method_comparison'){
+      result=Stats.deming(colNum(mapIdx('x')),colNum(mapIdx('y')));
+      if(result.error){ showRunError(result.error+' 请确认两列均为数值型。'); return; }
+      table=resultTable(['指标','数值'],[['样本数',result.n],['斜率',result.result.slope],['截距',result.result.intercept],['相对偏倚%',result.mean_bias_pct],['Pearson r',result.pearson_r],['LoA 下限',result.bland_altman.loa_lower],['LoA 上限',result.bland_altman.loa_upper]]);
+    } else if(state.analysisType==='trueness'){
+      result=Stats.trueness(colNum(mapIdx('y')),num(d.target,0));
+      if(result.error){ showRunError(result.error+' 当前测量结果列=“'+colName('y')+'”，靶值='+(d.target||'未填写')+'。'); return; }
+      table=resultTable(['指标','数值'],[['n',result.n],['均值',result.mean],['SD',result.sd],['靶值',result.target],['偏倚',result.bias],['相对偏倚%',result.bias_pct],['t 统计量',result.t_statistic]]);
+    } else if(state.analysisType==='recovery'){
+      result=Stats.recovery(colNum(mapIdx('y')),colNum(mapIdx('x')));
+      if(result.error){ showRunError(result.error+' 请确认理论浓度列与实测浓度列均为数值型。'); return; }
+      table=resultTable(['序号','回收率%'],result.recovery_pct_each.map((v,i)=>[i+1,v]));
+      table.rows.push(['平均回收率%',result.mean_recovery_pct]);
+    } else if(state.analysisType==='lod'){
+      result=Stats.lobLodLoq(colNum(mapIdx('x')),colNum(mapIdx('y')),num(d.lowLevel,0),num(d.teGoal,.2));
+      if(result.error){ showRunError(result.error+' 请确认空白列与低浓度列均为数值型。'); return; }
+      table=resultTable(['指标','数值'],[['空白均值',result.blank_mean],['空白SD',result.blank_sd],['LoB',result.LoB],['低浓度均值',result.low_mean],['低浓度SD',result.low_sd],['LoD',result.LoD],['低浓度检出率',result.detection_rate_at_low],['总误差%',result.total_error_pct],['LoQ 估算',result.LoQ_estimate]]);
+    } else if(state.analysisType==='interference'){
+      result=Stats.interference(colNum(mapIdx('y')),colNum(mapIdx('x')));
+      if(result.error){ showRunError(result.error+' 请确认对照列与干扰列均为数值型。'); return; }
+      table=resultTable(['指标','数值'],[['对照均值',result.control_mean],['干扰样本均值',result.test_mean],['干扰率%',result.interference_pct],['绝对偏倚',result.absolute_bias]]);
+    }
+    const verdict=Stats.judge(def.key,result,criteriaOverride());
+    state.result=result; state.verdict=verdict; state.resultHeaders=table.headers; state.resultRows=table.rows;
+    state.designSummary=state.designSummary||('实验方案：'+def.fields.map(f=>f.label+'='+(d[f.id]||'—')).join('；'));
+    renderResult(def);
+    $('tabResult').disabled=false; $('tabReport').disabled=false; switchTab('result');
+  }catch(err){
+    showRunError('运行失败：'+err.message);
   }
-  const verdict=Stats.judge(def.key,result,criteriaOverride());
-  state.result=result; state.verdict=verdict; state.resultHeaders=table.headers; state.resultRows=table.rows;
-  state.designSummary=state.designSummary||('实验方案：'+def.fields.map(f=>f.label+'='+(d[f.id]||'—')).join('；'));
-  renderResult(def);
-  $('tabResult').disabled=false; $('tabReport').disabled=false; switchTab('result');
 };
 function renderResult(){
   $('resultMethod').textContent=state.result.method||'确定性统计';
