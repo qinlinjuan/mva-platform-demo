@@ -128,6 +128,25 @@ code{font-family:"Cascadia Code",Consolas,monospace;font-size:11.5px;background:
 .code .kp{color:#7fb2e8}
 .code .st{color:#a7d8a0}
 
+
+/* format grid */
+.fmt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.fmt{display:flex;align-items:center;gap:10px;background:var(--surface-soft);border:1px solid var(--line);border-radius:9px;padding:11px 12px}
+.fmt.on{border-color:#bcd8ee;background:#f6fbff}
+.fmt .fi{width:32px;height:32px;border-radius:7px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.fmt>div:nth-child(2){flex:1;min-width:0}
+.fmt strong{display:block;font-size:12.5px;font-weight:600}
+.fmt span{display:block;font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fmt .badge{margin:0;white-space:nowrap}
+/* flow */
+.flow{display:flex;align-items:stretch;gap:8px;margin-top:18px}
+.flow-step{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 13px;position:relative}
+.fs-n{position:absolute;top:-9px;left:12px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.fs-t{font-size:13.5px;font-weight:600;margin:4px 0 6px}
+.fs-d{font-size:11px;color:var(--ink-3);line-height:1.65}
+.flow-arrow{display:flex;align-items:center;color:var(--accent);font-size:18px;font-weight:600}
+@media(max-width:820px){.fmt-grid{grid-template-columns:repeat(2,1fr)}.flow{flex-direction:column}.flow-arrow{justify-content:center;transform:rotate(90deg)}}
+
 /* note */
 .note{background:var(--amber-soft);border:1px solid #f0dca8;border-radius:10px;padding:14px 18px;font-size:12.5px;color:#7a5400;line-height:1.75}
 .note strong{color:#634300}
@@ -155,6 +174,7 @@ footer .fl{font-weight:600;color:var(--ink-2);margin-bottom:6px}
     <nav class="nav">
       <a href="#deliver">交付形态</a>
       <a href="#ability">核心能力</a>
+      <a href="#ingest">数据识别</a>
       <a href="#team">专家团</a>
       <a href="#version">版本归档</a>
       <a href="#links">相关链接</a>
@@ -224,7 +244,7 @@ footer .fl{font-weight:600;color:var(--ink-2);margin-bottom:6px}
     <div class="cap"><div class="n">01</div><div class="t">法规识别</div><div class="d">IVDR / NMPA 双体系可切换，23 项性能指标知识库与适用性判定</div></div>
     <div class="cap"><div class="n">02</div><div class="t">差距分析</div><div class="d">对照现有指标识别缺失项，输出结构化缺口清单</div></div>
     <div class="cap"><div class="n">03</div><div class="t">方案生成</div><div class="d">实验设计 + 接受标准 + 法规依据，一键成稿</div></div>
-    <div class="cap"><div class="n">04</div><div class="t">数据识别</div><div class="d">Excel/CSV 结构自动识别：点位汇总 / 明细 / 比对配对 / 结果汇总</div></div>
+    <div class="cap"><div class="n">04</div><div class="t">多格式数据识别</div><div class="d">Excel/CSV/Word/PDF/图片/TXT/JSON 统一识别、清洗整理，再进入分析</div></div>
     <div class="cap"><div class="n">05</div><div class="t">确定性统计</div><div class="d">精密度 EP05、线性 EP06、比对 EP09、正确度、回收率、EP17 检出限</div></div>
     <div class="cap"><div class="n">06</div><div class="t">符合性判定</div><div class="d">预设接受标准自动 Pass/Fail，规则确定可追溯</div></div>
     <div class="cap"><div class="n">07</div><div class="t">临床性能</div><div class="d">灵敏度 / 特异度 / PPV / NPV、ROC-AUC、Cohen's Kappa</div></div>
@@ -232,9 +252,35 @@ footer .fl{font-weight:600;color:var(--ink-2);margin-bottom:6px}
   </div>
 </section>
 
+<!-- 多格式数据识别 -->
+<section id="ingest">
+  <div class="sec-h"><span class="no">03</span><h2>多格式数据识别与整理</h2><span class="desc">原始数据 → 结构化 → 分析 → 报告</span></div>
+  <div class="card">
+    <p style="margin-top:0">实验数据往往散落在不同载体中。引擎对多种格式提供<strong>统一识别入口</strong>，自动判定表结构、清洗整理后，再进入确定性统计与报告环节。</p>
+    <div class="fmt-grid">
+      <div class="fmt on"><div class="fi">▦</div><div><strong>Excel / CSV</strong><span>原生支持 · 多 Sheet</span></div><b class="badge ok">已支持</b></div>
+      <div class="fmt on"><div class="fi">▤</div><div><strong>Word 文档</strong><span>.docx 表格 + 段落文本</span></div><b class="badge ok">已支持</b></div>
+      <div class="fmt"><div class="fi">▧</div><div><strong>PDF 文档</strong><span>pdfplumber 提取表格</span></div><b class="badge info">可选依赖</b></div>
+      <div class="fmt"><div class="fi">▣</div><div><strong>图片截图</strong><span>OCR 识别数值表格</span></div><b class="badge info">可选依赖</b></div>
+      <div class="fmt on"><div class="fi">≡</div><div><strong>TXT / Markdown</strong><span>分隔文本与管道表格</span></div><b class="badge ok">已支持</b></div>
+      <div class="fmt on"><div class="fi">{}</div><div><strong>JSON</strong><span>点位字典 / 记录数组</span></div><b class="badge ok">已支持</b></div>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><div class="fs-n">1</div><div class="fs-t">识别</div><div class="fs-d">格式判定 + 表头定位 + 结构分类（明细/点位/比对/汇总）</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="fs-n">2</div><div class="fs-t">整理</div><div class="fs-d">表头提升、去空行列、数值规范化、去重、IQR 异常标记</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="fs-n">3</div><div class="fs-t">分析</div><div class="fs-d">确定性统计 + Pass/Fail 接受标准判定</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="fs-n">4</div><div class="fs-t">报告</div><div class="fs-d">Word 报告，含"数据来源与整理"章节</div></div>
+    </div>
+    <div class="note" style="margin-top:16px">PDF 与图片识别为<strong>可选依赖</strong>：未安装 pdfplumber / pytesseract 时，系统返回明确的安装提示并跳过该格式，不影响其他格式与整体流程。图片识别需本机安装 Tesseract 引擎及中文语言包。</div>
+  </div>
+</section>
+
 <!-- 专家团 -->
 <section id="team">
-  <div class="sec-h"><span class="no">03</span><h2>WorkBuddy 专家团</h2><span class="desc">ivd-rd-team · Team 型</span></div>
+  <div class="sec-h"><span class="no">04</span><h2>WorkBuddy 专家团</h2><span class="desc">ivd-rd-team · Team 型</span></div>
   <div class="tbl-wrap">
     <table>
       <thead><tr><th>成员</th><th>名字</th><th>职责</th><th>内嵌技能</th></tr></thead>
@@ -256,7 +302,7 @@ footer .fl{font-weight:600;color:var(--ink-2);margin-bottom:6px}
 
 <!-- 版本归档 -->
 <section id="version">
-  <div class="sec-h"><span class="no">04</span><h2>版本与归档</h2><span class="desc">不可变快照 · 语义化标签</span></div>
+  <div class="sec-h"><span class="no">05</span><h2>版本与归档</h2><span class="desc">不可变快照 · 语义化标签</span></div>
   <div class="grid g2">
     <div class="card">
       <div class="tl">
@@ -282,7 +328,7 @@ footer .fl{font-weight:600;color:var(--ink-2);margin-bottom:6px}
 
 <!-- 快速开始 -->
 <section id="quick">
-  <div class="sec-h"><span class="no">05</span><h2>快速开始</h2><span class="desc">命令行 / 浏览器 / 对话</span></div>
+  <div class="sec-h"><span class="no">06</span><h2>快速开始</h2><span class="desc">命令行 / 浏览器 / 对话</span></div>
   <div class="grid g2">
     <div class="card">
       <div class="card-top"><div class="ico teal">⌘</div><div><h3>CLI 一键分析</h3><div class="sub">Python 引擎</div></div></div>
@@ -305,7 +351,7 @@ python3 cli.py --name <span class="st">"环孢霉素测定试剂盒"</span> \
 
 <!-- 链接 -->
 <section id="links">
-  <div class="sec-h"><span class="no">06</span><h2>相关链接</h2><span class="desc">点击直接访问</span></div>
+  <div class="sec-h"><span class="no">07</span><h2>相关链接</h2><span class="desc">点击直接访问</span></div>
   <div class="links">
     <a class="link-row" href="https://qinlinjuan.github.io/mva-platform-demo/" target="_blank" rel="noopener"><div class="li">▶</div><div class="lc"><div class="lt">在线演示站（公开 · 脱敏）</div><div class="lu">https://qinlinjuan.github.io/mva-platform-demo/</div></div><div class="la">↗</div></a>
     <a class="link-row" href="https://github.com/qinlinjuan/mva-platform-demo" target="_blank" rel="noopener"><div class="li">⌂</div><div class="lc"><div class="lt">公开演示仓库</div><div class="lu">https://github.com/qinlinjuan/mva-platform-demo</div></div><div class="la">↗</div></a>
