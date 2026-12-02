@@ -6,37 +6,37 @@
 <title>方法学验证工作台 · 真实数据分析</title>
 <link rel="stylesheet" href="../assets/style.css">
 <style>
-.wb{max-width:1080px;margin:0 auto;padding:26px 24px 60px}
-.wb-hero{background:linear-gradient(140deg,#0c447c,#185fa5);color:#fff;border-radius:14px;padding:28px 30px;margin-bottom:22px}
+.wb{max-width:1120px;margin:0 auto;padding:26px 24px 60px}
+.wb-hero{background:linear-gradient(140deg,#0c447c,#185fa5);color:#fff;border-radius:14px;padding:28px 30px;margin-bottom:18px}
 .wb-hero h1{font-size:23px;font-weight:650;margin-bottom:8px}
-.wb-hero p{font-size:13px;color:#dbe9f6;line-height:1.75;max-width:760px}
+.wb-hero p{font-size:13px;color:#dbe9f6;line-height:1.75;max-width:820px}
 .privacy{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:6px 13px;font-size:11.5px;margin-top:14px}
-.steps{display:flex;gap:8px;align-items:center;margin:18px 0 24px;flex-wrap:wrap}
-.step{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-3)}
-.step b{width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink-3);display:flex;align-items:center;justify-content:center;font-size:11px}
-.step.on b{background:var(--accent);color:#fff}.step.on{color:var(--accent);font-weight:600}
-.step-arrow{color:var(--line-2)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:18px;box-shadow:var(--shadow)}
+.tab{flex:1;min-width:150px;border:none;background:transparent;border-radius:9px;padding:10px 12px;font-size:13px;font-family:inherit;color:var(--ink-3);cursor:pointer;text-align:left;transition:.15s}
+.tab b{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink-3);align-items:center;justify-content:center;font-size:11px;margin-right:7px}
+.tab.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.tab.active b{background:var(--accent);color:#fff}
+.tab:disabled{opacity:.45;cursor:not-allowed}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
 .panel h2{font-size:15px;font-weight:600;margin-bottom:4px}
-.panel .hint{font-size:11.5px;color:var(--ink-3);margin-bottom:16px}
-.drop{border:2px dashed var(--line-2);border-radius:11px;padding:34px 20px;text-align:center;cursor:pointer;transition:.15s;background:var(--surface-soft)}
+.panel .hint{font-size:11.5px;color:var(--ink-3);margin-bottom:16px;line-height:1.7}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.drop{border:2px dashed var(--line-2);border-radius:11px;padding:30px 18px;text-align:center;cursor:pointer;transition:.15s;background:var(--surface-soft)}
 .drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
-.drop .di{font-size:34px;color:var(--accent);margin-bottom:8px}
+.drop .di{font-size:32px;color:var(--accent);margin-bottom:8px}
 .drop .dt{font-size:13.5px;font-weight:600;margin-bottom:5px}
 .drop .ds{font-size:11px;color:var(--ink-3);line-height:1.7}
-.filetag{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent-2);border:1px solid #bcd8ee;border-radius:8px;padding:8px 13px;font-size:12px;margin-top:12px}
+textarea,input,select{width:100%;border:1px solid var(--line-2);border-radius:8px;padding:9px 11px;font-size:13px;font-family:inherit;background:#fff;color:var(--ink)}
+textarea{resize:vertical;line-height:1.6;font-family:"Cascadia Code",Consolas,monospace;font-size:12px}
+label{display:block;font-size:12px;color:var(--ink-2);margin-bottom:5px;font-weight:500}
 .btn2{display:inline-flex;align-items:center;gap:7px;border:none;border-radius:8px;padding:10px 18px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;transition:.15s}
 .btn2.primary{background:var(--accent);color:#fff}.btn2.primary:hover{background:var(--accent-2)}
 .btn2.ghost{background:var(--surface);color:var(--ink-2);border:1px solid var(--line-2)}
 .btn2:disabled{opacity:.45;cursor:not-allowed}
-.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
-.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.form-grid label{font-size:12px;color:var(--ink-2);display:block;margin-bottom:5px;font-weight:500}
-.form-grid input,.form-grid select{width:100%;border:1px solid var(--line-2);border-radius:8px;padding:9px 11px;font-size:13px;font-family:inherit;background:#fff;color:var(--ink)}
-.res{margin-top:18px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .badge2{display:inline-block;font-size:10.5px;padding:3px 9px;border-radius:20px;font-weight:500}
-.badge2.ok{background:var(--green-soft);color:var(--green)}.badge2.no{background:var(--red-soft);color:var(--red)}
-.badge2.info{background:var(--accent-soft);color:var(--accent)}
+.badge2.ok{background:var(--green-soft);color:var(--green)}.badge2.no{background:var(--red-soft);color:var(--red)}.badge2.info{background:var(--accent-soft);color:var(--accent)}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
 th{text-align:left;font-size:11px;color:var(--ink-3);font-weight:600;padding:9px 11px;border-bottom:1px solid var(--line);background:var(--surface-soft)}
 td{padding:9px 11px;border-bottom:1px solid var(--line);color:var(--ink-2)}
@@ -45,10 +45,19 @@ tr:last-child td{border-bottom:none}
 .msg.warn{background:var(--amber-soft);color:#7a5400;border:1px solid #f0dca8}
 .msg.err{background:var(--red-soft);color:var(--red);border:1px solid #f3c9c4}
 .msg.ok{background:var(--green-soft);color:var(--green);border:1px solid #c3e5ce}
+.msg.info{background:var(--accent-soft);color:var(--accent);border:1px solid #bcd8ee}
 details{margin-top:10px}summary{cursor:pointer;font-size:12px;color:var(--accent);font-weight:500}
 pre{background:#10151c;color:#d6e2f0;border-radius:9px;padding:14px 16px;font-size:11px;overflow:auto;max-height:280px;line-height:1.6}
+.filetag{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent-2);border:1px solid #bcd8ee;border-radius:8px;padding:8px 13px;font-size:12px;margin-top:12px}
+.analysis-card{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--surface-soft);margin-bottom:14px}
+.analysis-card .t{font-size:13.5px;font-weight:600;margin-bottom:4px}
+.analysis-card .d{font-size:11.5px;color:var(--ink-3);line-height:1.7}
+.radio-row{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2)}
+.radio-row label{display:inline-flex;align-items:center;gap:6px;font-weight:400;margin:0}
+.radio-row input{width:auto}
 .footer-note{text-align:center;color:var(--ink-3);font-size:11px;line-height:1.8;padding:10px 0}
-@media(max-width:820px){.form-grid{grid-template-columns:1fr}}
+code{font-family:"Cascadia Code",Consolas,monospace;font-size:11.5px;background:var(--surface-soft);border:1px solid var(--line);padding:1px 5px;border-radius:4px;color:var(--accent-2)}
+@media(max-width:820px){.grid2,.form-grid{grid-template-columns:1fr}.tab{min-width:100%}}
 </style>
 </head>
 <body>
@@ -56,57 +65,130 @@ pre{background:#10151c;color:#d6e2f0;border-radius:9px;padding:14px 16px;font-si
 <div class="wb">
   <div class="wb-hero">
     <h1>方法学验证工作台 · 真实数据分析</h1>
-    <p>上传你的原始数据，在浏览器本地完成识别、清洗整理、确定性统计分析与接受标准判定，并可下载结构化结果。支持 Excel / CSV / Word / TXT / JSON 等格式。</p>
+    <p>数据上传与识别整理、分析配置、统计判定、报告生成是四个可独立进入的模块。你可以先上传数据，也可以直接粘贴已有数据单独分析；统计完成后可选用内置模板或上传自己的 Word 模板自动填充生成报告。</p>
     <div class="privacy">🔒 数据仅在本地浏览器处理，不会上传到任何服务器</div>
   </div>
 
-  <div class="steps">
-    <div class="step on" id="s1"><b>1</b>上传数据</div><span class="step-arrow">→</span>
-    <div class="step" id="s2"><b>2</b>识别整理</div><span class="step-arrow">→</span>
-    <div class="step" id="s3"><b>3</b>统计判定</div><span class="step-arrow">→</span>
-    <div class="step" id="s4"><b>4</b>下载结果</div>
+  <div class="tabs">
+    <button class="tab active" data-tab="data" id="tabData"><b>1</b>数据准备与识别</button>
+    <button class="tab" data-tab="analysis" id="tabAnalysis"><b>2</b>分析类型与实验方案</button>
+    <button class="tab" data-tab="result" id="tabResult" disabled><b>3</b>统计分析与判定</button>
+    <button class="tab" data-tab="report" id="tabReport" disabled><b>4</b>报告模板与生成</button>
   </div>
 
-  <!-- 步骤1 上传 -->
-  <div class="panel" id="panel1">
-    <h2>① 上传原始数据</h2>
-    <div class="hint">Excel / CSV 为完整支持；Word / TXT / JSON 支持表格化数据；PDF / 图片需本地安装 OCR 组件，网页版暂不支持</div>
-    <div class="drop" id="drop">
-      <div class="di">⇧</div>
-      <div class="dt">点击选择文件，或拖拽到此处</div>
-      <div class="ds">支持 .xlsx .xlsm .csv .tsv .docx .txt .md .json<br>单文件建议 ≤ 20MB</div>
-      <input type="file" id="file" accept=".xlsx,.xlsm,.xltx,.csv,.tsv,.docx,.txt,.md,.json" style="display:none">
+  <div class="panel" id="panelData">
+    <h2>① 数据准备与识别整理</h2>
+    <div class="hint">上传文件与手动录入是“前后逻辑”的数据来源；识别后的数据会进入分析配置，但不是统计判定的必要条件。</div>
+    <div class="grid2">
+      <div>
+        <label>方式 A · 上传原始数据文件</label>
+        <div class="drop" id="drop">
+          <div class="di">⇧</div>
+          <div class="dt">点击选择文件，或拖拽到此处</div>
+          <div class="ds">支持 .xlsx .xlsm .csv .tsv .docx .txt .md .json<br>单文件建议 ≤ 20MB</div>
+          <input type="file" id="file" accept=".xlsx,.xlsm,.xltx,.csv,.tsv,.docx,.txt,.md,.json" style="display:none">
+        </div>
+        <div id="fileinfo"></div>
+        <div class="row"><button class="btn2 ghost" id="btnInspect" disabled>识别并整理</button></div>
+      </div>
+      <div>
+        <label>方式 B · 直接粘贴表格数据（Tab / 逗号分隔）</label>
+        <textarea id="manualData" rows="10" placeholder="点位&#9;测试结果&#10;C1&#9;10.02&#10;C1&#9;10.05&#10;C2&#9;50.20&#10;C2&#9;50.31"></textarea>
+        <div class="row"><button class="btn2 ghost" id="btnManual">解析手动数据</button></div>
+      </div>
     </div>
-    <div id="fileinfo"></div>
-    <div class="row">
-      <button class="btn2 primary" id="btnInspect" disabled>识别并整理数据</button>
-      <span style="font-size:11.5px;color:var(--ink-3)">识别后可预览，再决定是否分析</span>
-    </div>
-  </div>
-
-  <!-- 步骤2 识别结果 -->
-  <div class="panel" id="panel2" style="display:none">
-    <h2>② 识别与整理结果 <span class="badge2 info" id="fmtBadge"></span></h2>
-    <div class="hint">自动识别表结构与表头，完成清洗整理</div>
     <div id="inspectResult"></div>
     <div class="row">
-      <button class="btn2 primary" id="btnAnalyze" disabled>运行统计分析与判定</button>
-      <button class="btn2 ghost" onclick="document.getElementById('panel3').style.display='block'">手动填写产品信息</button>
+      <button class="btn2 primary" id="btnToAnalysis" disabled>使用识别数据进入分析配置 →</button>
     </div>
   </div>
 
-  <!-- 步骤3 参数与分析 -->
-  <div class="panel" id="panel3" style="display:none">
-    <h2>③ 分析参数</h2>
-    <div class="hint">产品信息用于报告抬头；统计方法由识别结果自动决定</div>
-    <div class="form-grid">
-      <div><label>产品名称</label><input id="pname" value="待分析产品"></div>
-      <div><label>法规体系</label><select id="fw"><option value="nmpa">NMPA（中国注册）</option><option value="ivdr">IVDR（欧盟 CE）</option></select></div>
-      <div><label>方法学</label><input id="pmethod" value=""></div>
-      <div><label>反应模式</label><select id="pfmt"><option value="competitive">竞争法</option><option value="sandwich">夹心法</option></select></div>
+  <div class="panel" id="panelAnalysis" style="display:none">
+    <h2>② 分析类型与实验方案</h2>
+    <div class="hint">统计判定可独立使用：选择分析类型 → 完善实验方案 → 指定数据来源与列映射 → 运行分析。</div>
+
+    <label>选择要做的分析</label>
+    <select id="analysisType"></select>
+    <div class="analysis-card" id="analysisDesc"></div>
+
+    <div class="row">
+      <button class="btn2 ghost" id="btnRecommend">生成推荐实验方案</button>
+      <span style="font-size:11.5px;color:var(--ink-3)">推荐方案基于 CLSI EP 系列常用设计，可按项目实际修改</span>
     </div>
-    <div class="row"><button class="btn2 primary" id="btnRun">运行分析</button></div>
-    <div id="analysisResult" class="res"></div>
+
+    <h3 style="font-size:13px;margin:18px 0 10px">实验方案参数</h3>
+    <div class="form-grid" id="designFields"></div>
+    <div id="designSummary" class="msg info" style="display:none"></div>
+
+    <h3 style="font-size:13px;margin:18px 0 10px">数据来源（可独立于上方识别结果）</h3>
+    <div class="radio-row">
+      <label><input type="radio" name="sourceMode" value="prepared" checked> 使用“数据准备”识别的数据</label>
+      <label><input type="radio" name="sourceMode" value="standalone"> 仅使用下方粘贴的分析数据</label>
+    </div>
+    <div style="margin-top:12px">
+      <textarea id="analysisData" rows="6" placeholder="单独分析时在此粘贴数据；首行可为表头。&#10;例如：标称浓度&#9;测量结果&#10;10&#9;10.1&#10;20&#9;19.8"></textarea>
+      <div class="row"><button class="btn2 ghost" id="btnUseStandalone">解析为本次分析数据</button></div>
+    </div>
+
+    <h3 style="font-size:13px;margin:18px 0 10px">列映射与接受标准</h3>
+    <div class="form-grid" id="mapFields"></div>
+    <div class="row"><button class="btn2 primary" id="btnRun">运行统计分析与判定 →</button></div>
+  </div>
+
+  <div class="panel" id="panelResult" style="display:none">
+    <h2>③ 统计分析与判定 <span class="badge2 info" id="resultMethod"></span></h2>
+    <div class="hint">统计方法、实验方案、接受标准与判定结论均在报告中可追溯。</div>
+    <div id="resultBox"></div>
+    <div class="row"><button class="btn2 primary" id="btnToReport">进入报告模板与生成 →</button></div>
+  </div>
+
+  <div class="panel" id="panelReport" style="display:none">
+    <h2>④ 报告模板与生成</h2>
+    <div class="hint">生成过程完全在浏览器本地完成。上传模板时请使用 .docx，并把需要填充的位置写成 <code>{{占位符}}</code>。</div>
+
+    <label>模板来源</label>
+    <div class="radio-row">
+      <label><input type="radio" name="tplMode" value="builtin" checked> 使用内置模板</label>
+      <label><input type="radio" name="tplMode" value="upload"> 上传我的 Word 模板</label>
+    </div>
+
+    <div id="builtinBox" style="margin-top:14px">
+      <label>内置报告模板</label>
+      <select id="templateSelect"></select>
+    </div>
+    <div id="uploadBox" style="display:none;margin-top:14px">
+      <label>上传 .docx 模板</label>
+      <input type="file" id="templateFile" accept=".docx">
+      <div id="templateInfo" style="font-size:11.5px;color:var(--ink-3);margin-top:6px"></div>
+      <div class="msg info" style="margin-top:10px">
+        支持占位符：{{product_name}} {{model}} {{framework}} {{methodology}} {{lot}} {{report_no}}
+        {{prepared_by}} {{reviewed_by}} {{date}} {{analysis_name}} {{analysis_method}}
+        {{design_summary}} {{result_summary}} {{verdict_status}} {{verdict_standard}}
+        {{design_table}} {{results_table}}
+      </div>
+      <label style="display:inline-flex;align-items:center;gap:6px;font-weight:400">
+        <input type="checkbox" id="appendTables" checked style="width:auto"> 同时在报告末尾自动追加实验方案与结果表
+      </label>
+    </div>
+
+    <h3 style="font-size:13px;margin:18px 0 10px">报告抬头信息</h3>
+    <div class="form-grid">
+      <div><label>产品名称</label><input id="rProduct" value="待分析产品"></div>
+      <div><label>产品型号</label><input id="rModel" value="—"></div>
+      <div><label>法规体系</label><select id="rFramework"><option value="NMPA">NMPA</option><option value="IVDR">IVDR</option><option value="通用">通用</option></select></div>
+      <div><label>方法学</label><input id="rMethod" value=""></div>
+      <div><label>批号</label><input id="rLot" value="—"></div>
+      <div><label>报告编号</label><input id="rNo" value=""></div>
+      <div><label>编制人</label><input id="rBy" value=""></div>
+      <div><label>审核人</label><input id="rReview" value=""></div>
+      <div><label>报告日期</label><input id="rDate" value=""></div>
+    </div>
+
+    <div class="row">
+      <button class="btn2 primary" id="btnGenerate">生成 Word 报告</button>
+      <a id="downloadReport" class="btn2 ghost" style="display:none;text-decoration:none">下载报告 .docx</a>
+    </div>
+    <div id="reportMsg"></div>
   </div>
 
   <div class="footer-note">
@@ -118,78 +200,188 @@ pre{background:#10151c;color:#d6e2f0;border-radius:9px;padding:14px 16px;font-si
 <script src="../vendor/xlsx.full.min.js"></script>
 <script src="../vendor/fflate.min.js"></script>
 <script src="stats.js"></script>
+<script src="report.js"></script>
 <script>
-let detected = null, workbookSheets = null, analysisResult = null;
+const DISCLAIMER = '本工具输出的方案与报告基于公开法规/指导原则的结构化摘要，仅供研发与申报准备参考，不构成注册申报的正式结论。正式申报前须以 NMPA/CMDE 或欧盟官方最新有效版本为准逐条核对。';
 const $ = id => document.getElementById(id);
 
-function setStep(n){
-  for(let i=1;i<=4;i++){ const el=$('s'+i); if(el) el.classList.toggle('on', i<=n); }
-}
+const ANALYSIS_DEFS = {
+  precision: {
+    label: '精密度评价', key: 'precision',
+    desc: '按 CLSI EP05/EP15 评价批内/中间精密度，输出各点位均值、SD、CV%，并按 CV 接受限判定。',
+    fields: [
+      {id:'levels',label:'浓度水平数',type:'number',value:'3'},
+      {id:'replicates',label:'每水平重复数',type:'number',value:'5'},
+      {id:'days',label:'检测天数',type:'number',value:'5'},
+      {id:'batches',label:'每日批次数',type:'number',value:'2'},
+      {id:'cvLimit',label:'CV 接受限 (%)',type:'number',value:'10'}
+    ],
+    columns: [
+      {id:'group',label:'点位 / 浓度水平列'},
+      {id:'value',label:'测试结果列'}
+    ],
+    recommend: {levels:'3',replicates:'5',days:'5',batches:'2',cvLimit:'10'}
+  },
+  linearity: {
+    label: '线性范围评价', key: 'linearity',
+    desc: '按 CLSI EP06 进行线性回归，输出斜率、截距、R² 与样本数，并按 R² 接受限判定。',
+    fields: [
+      {id:'points',label:'浓度点数',type:'number',value:'6'},
+      {id:'replicates',label:'每点重复数',type:'number',value:'3'},
+      {id:'range',label:'浓度范围',type:'text',value:'按产品线性范围设置'},
+      {id:'r2Limit',label:'R² 接受限',type:'number',value:'0.99'}
+    ],
+    columns: [
+      {id:'x',label:'标称浓度列'},
+      {id:'y',label:'测量结果列'}
+    ],
+    recommend: {points:'6',replicates:'3',range:'按产品线性范围设置',r2Limit:'0.99'}
+  },
+  method_comparison: {
+    label: '方法学比对', key: 'method_comparison',
+    desc: '按 CLSI EP09 进行 Deming 回归与 Bland-Altman 分析，输出斜率、截距、相对偏倚与一致性界限。',
+    fields: [
+      {id:'n',label:'比对样本数',type:'number',value:'40'},
+      {id:'reference',label:'比对方法',type:'text',value:'已上市/参考方法'},
+      {id:'candidate',label:'待评方法',type:'text',value:'待评价方法'},
+      {id:'biasLimit',label:'相对偏倚接受限 (%)',type:'number',value:'10'}
+    ],
+    columns: [
+      {id:'x',label:'比对方法结果列'},
+      {id:'y',label:'待评方法结果列'}
+    ],
+    recommend: {n:'40',reference:'已上市/参考方法',candidate:'待评价方法',biasLimit:'10'}
+  },
+  trueness: {
+    label: '正确度评价', key: 'trueness',
+    desc: '用质控品/标准品靶值评价偏倚与相对偏倚，并给出 t 统计量供进一步显著性判断。',
+    fields: [
+      {id:'target',label:'靶值',type:'number',value:''},
+      {id:'n',label:'重复次数',type:'number',value:'10'},
+      {id:'biasLimit',label:'相对偏倚接受限 (%)',type:'number',value:'15'}
+    ],
+    columns: [{id:'y',label:'测量结果列'}],
+    recommend: {target:'',n:'10',biasLimit:'15'}
+  },
+  recovery: {
+    label: '回收率评价', key: 'recovery',
+    desc: '按加标回收设计计算各水平回收率、平均回收率与标准差，并按接受区间判定。',
+    fields: [
+      {id:'levels',label:'加标水平数',type:'number',value:'3'},
+      {id:'low',label:'回收率下限 (%)',type:'number',value:'85'},
+      {id:'high',label:'回收率上限 (%)',type:'number',value:'115'}
+    ],
+    columns: [
+      {id:'x',label:'理论/加标浓度列'},
+      {id:'y',label:'实测浓度列'}
+    ],
+    recommend: {levels:'3',low:'85',high:'115'}
+  },
+  lod: {
+    label: '检出能力评价', key: 'lod',
+    desc: '按 CLSI EP17 参数法估算 LoB / LoD / LoQ，输出低浓度检出率与总误差。',
+    fields: [
+      {id:'blankN',label:'空白重复数',type:'number',value:'20'},
+      {id:'lowN',label:'低浓度重复数',type:'number',value:'20'},
+      {id:'lowLevel',label:'低浓度水平',type:'number',value:''},
+      {id:'teGoal',label:'总误差目标 (小数)',type:'number',value:'0.2'},
+      {id:'rateLimit',label:'低浓度检出率接受限',type:'number',value:'0.95'}
+    ],
+    columns: [
+      {id:'x',label:'空白测量结果列'},
+      {id:'y',label:'低浓度测量结果列'}
+    ],
+    recommend: {blankN:'20',lowN:'20',lowLevel:'',teGoal:'0.2',rateLimit:'0.95'}
+  },
+  interference: {
+    label: '干扰评价', key: 'specificity',
+    desc: '按 CLSI EP07 比较干扰样本与对照样本均值，计算干扰率并按绝对值接受限判定。',
+    fields: [
+      {id:'interferent',label:'潜在干扰物',type:'text',value:'内源性/外源性干扰物'},
+      {id:'level',label:'干扰物浓度',type:'text',value:''},
+      {id:'limit',label:'干扰率接受限 (%)',type:'number',value:'10'}
+    ],
+    columns: [
+      {id:'x',label:'对照样本结果列'},
+      {id:'y',label:'干扰样本结果列'}
+    ],
+    recommend: {interferent:'内源性/外源性干扰物',level:'',limit:'10'}
+  }
+};
 
-// ---------- 文件读取 ----------
-function readFile(file){
-  return new Promise((resolve,reject)=>{
-    const ext = (file.name.split('.').pop()||'').toLowerCase();
-    const reader = new FileReader();
-    reader.onerror = ()=>reject(new Error('文件读取失败'));
-    reader.onload = e=>{
-      try{
-        if(['xlsx','xlsm','xltx','xls','csv','tsv'].includes(ext)){
-          const wb = XLSX.read(e.target.result,{type:'array'});
-          const sheets = wb.SheetNames.map(name=>({
-            name, rows: XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:''})
-          }));
-          resolve({format: ext==='csv'||ext==='tsv'?'CSV/TSV':'Excel 工作簿', sheets});
-        } else if(ext==='json'){
-          const data = JSON.parse(e.target.result);
-          let rows=[];
-          if(Array.isArray(data)) rows = [Object.keys(data[0]||{}), ...data.map(o=>Object.values(o))];
-          else if(data && data.points){
-            rows=[['点位','测试结果']];
-            for(const k in data.points) (Array.isArray(data.points[k])?data.points[k]:[data.points[k]]).forEach(v=>rows.push([k,v]));
-          } else { rows=[['字段','值'],...Object.entries(data).map(([k,v])=>[k, typeof v==='object'?JSON.stringify(v):v])]; }
-          resolve({format:'JSON 数据',sheets:[{name:'JSON',rows}]});
-        } else if(['txt','md','markdown'].includes(ext)){
-          const text = e.target.result.replace(/^\uFEFF/,'');
-          const rows = text.split(/\r?\n/).map(ln=>{
-            const s=ln.trim();
-            if(s.startsWith('|')) return s.replace(/^\||\|$/g,'').split('|').map(x=>x.trim());
-            return s.split(/[\t,，;；]+/).map(x=>x.trim());
-          }).filter(r=>r.some(c=>c!==''));
-          resolve({format:'文本表格',sheets:[{name:'文本',rows}]});
-        } else if(ext==='docx'){
-          // docx 为 zip, 解压后提取 word/document.xml 中的表格文本
-          const raw = new Uint8Array(e.target.result);
-          resolve(parseDocxLight(raw));
-        } else {
-          reject(new Error('暂不支持的格式: '+ext));
-        }
-      }catch(err){ reject(err); }
-    };
-    if(['xlsx','xlsm','xltx','xls','csv','tsv','docx'].includes(ext)) reader.readAsArrayBuffer(file);
-    else reader.readAsText(file,'utf-8');
+const state = {
+  sheets: [], preparedRows: [], standaloneRows: [],
+  analysisType: 'precision',
+  result: null, verdict: null,
+  resultHeaders: [], resultRows: [],
+  designSummary: '', templateBytes: null, templateName: ''
+};
+
+function switchTab(name){
+  ['data','analysis','result','report'].forEach(t=>{
+    $('panel'+t.charAt(0).toUpperCase()+t.slice(1)).style.display = (t===name?'block':'none');
+    $('tab'+t.charAt(0).toUpperCase()+t.slice(1)).classList.toggle('active', t===name);
   });
+  window.scrollTo({top:0,behavior:'smooth'});
 }
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{ if(!b.disabled) switchTab(b.dataset.tab); });
 
-// 解析 docx 表格: fflate 解压后读取 word/document.xml
+function rowsFromText(text){
+  return String(text||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean)
+    .map(l=>l.split(/[\t,，;；|]+/).map(c=>c.trim()))
+    .filter(r=>r.some(c=>c!==''));
+}
+function norm(s){ return String(s==null?'':s).trim().toLowerCase(); }
+const KW_POINT=['点位','浓度点','水平','level','point','c1','c2','qcl','qcm','qch'];
+const KW_RESULT=['测试结果','测量值','测定值','结果','result','measured','calculated'];
+const KW_NOMINAL=['标称浓度','标称值','理论浓度','nominal','target','浓度'];
+function detectType(rows){
+  if(!rows||!rows.length) return {type:'empty',headers:[],headerRow:-1};
+  let headerRow=-1,best=0;
+  for(let i=0;i<Math.min(6,rows.length);i++){
+    const row=(rows[i]||[]).map(norm); let score=0;
+    row.forEach(v=>{ if(v && [...KW_POINT,...KW_RESULT,...KW_NOMINAL].some(k=>v.includes(k))) score++; });
+    if(score>best){best=score;headerRow=i;}
+  }
+  const headers=headerRow>=0?rows[headerRow].map(x=>String(x).trim()):rows[0].map(x=>String(x).trim());
+  const joined=headers.map(norm).join(' ');
+  let type='generic';
+  if([...KW_RESULT].some(k=>joined.includes(k)) && [...KW_POINT].some(k=>joined.includes(k))) type='precision_detail';
+  else if([...KW_POINT].some(k=>joined.includes(k)) && [...KW_NOMINAL].some(k=>joined.includes(k))) type='precision_points';
+  else if(joined.includes('选定测量程序')||joined.includes('常规测量程序')) type='linearity_pair';
+  return {type,headers,headerRow,best};
+}
+function parseSheet(sheet){
+  const info=detectType(sheet.rows);
+  const out={name:sheet.name,rows:sheet.rows,shape:[sheet.rows.length,Math.max(0,...sheet.rows.map(r=>r.length))],...info,note:''};
+  if(info.type==='precision_detail'){
+    const pc=info.headers.findIndex(h=>KW_POINT.some(k=>norm(h).includes(k)));
+    const vc=info.headers.findIndex(h=>KW_RESULT.some(k=>norm(h).includes(k)));
+    if(pc<0||vc<0){out.type='generic';out.note='未找到点位或结果列';return out;}
+    const groups={}; const start=info.headerRow>=0?info.headerRow+1:0;
+    for(let i=start;i<sheet.rows.length;i++){
+      const r=sheet.rows[i]; const p=String(r[pc]||'').trim();
+      const v=Number(String(r[vc]||'').replace(/,/g,''));
+      if(p&&isFinite(v)){ (groups[p]=groups[p]||[]).push(v); }
+    }
+    out.points=groups; out.nPoints=Object.keys(groups).length;
+  }
+  return out;
+}
 function parseDocxLight(raw){
   try{
-    const files = fflate.unzipSync(raw);
-    const xmlBytes = files['word/document.xml'];
+    const files=fflate.unzipSync(raw); const xmlBytes=files['word/document.xml'];
     if(!xmlBytes) return {format:'Word 文档',sheets:[],note:'未找到文档正文'};
-    const xml = new TextDecoder('utf-8').decode(xmlBytes);
-    const doc = new DOMParser().parseFromString(xml,'application/xml');
-    const tables = doc.getElementsByTagName('w:tbl');
-    const sheets=[];
+    const xml=new TextDecoder('utf-8').decode(xmlBytes);
+    const doc=new DOMParser().parseFromString(xml,'application/xml');
+    const tables=doc.getElementsByTagName('w:tbl'); const sheets=[];
     for(let t=0;t<tables.length;t++){
-      const rows=[];
-      const trs = tables[t].getElementsByTagName('w:tr');
+      const rows=[]; const trs=tables[t].getElementsByTagName('w:tr');
       for(let i=0;i<trs.length;i++){
-        const cells=[];
-        const tcs = trs[i].getElementsByTagName('w:tc');
+        const cells=[]; const tcs=trs[i].getElementsByTagName('w:tc');
         for(let j=0;j<tcs.length;j++){
           let s=''; const ts=tcs[j].getElementsByTagName('w:t');
-          for(let k=0;k<ts.length;k++) s += (ts[k].textContent||'');
+          for(let k=0;k<ts.length;k++) s+=(ts[k].textContent||'');
           cells.push(s.trim());
         }
         rows.push(cells);
@@ -197,145 +389,259 @@ function parseDocxLight(raw){
       if(rows.length) sheets.push({name:'Word表'+(t+1),rows});
     }
     return {format:'Word 文档',sheets,note:sheets.length?'':'文档中未识别到表格'};
-  }catch(err){
-    return {format:'Word 文档',sheets:[],note:'Word 解析失败: '+err.message};
-  }
+  }catch(err){ return {format:'Word 文档',sheets:[],note:'Word 解析失败: '+err.message}; }
+}
+function readFile(file){
+  return new Promise((resolve,reject)=>{
+    const ext=(file.name.split('.').pop()||'').toLowerCase(); const reader=new FileReader();
+    reader.onerror=()=>reject(new Error('文件读取失败'));
+    reader.onload=e=>{
+      try{
+        if(['xlsx','xlsm','xltx','xls','csv','tsv'].includes(ext)){
+          const wb=XLSX.read(e.target.result,{type:'array'});
+          const sheets=wb.SheetNames.map(name=>({name,rows:XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:''})}));
+          resolve({format:ext==='csv'||ext==='tsv'?'CSV/TSV':'Excel 工作簿',sheets});
+        } else if(ext==='json'){
+          const data=JSON.parse(e.target.result); let rows=[];
+          if(Array.isArray(data)) rows=[Object.keys(data[0]||{}),...data.map(o=>Object.values(o))];
+          else if(data&&data.points){ rows=[['点位','测试结果']]; for(const k in data.points) (Array.isArray(data.points[k])?data.points[k]:[data.points[k]]).forEach(v=>rows.push([k,v])); }
+          else rows=[['字段','值'],...Object.entries(data).map(([k,v])=>[k,typeof v==='object'?JSON.stringify(v):v])];
+          resolve({format:'JSON 数据',sheets:[{name:'JSON',rows}]});
+        } else if(['txt','md','markdown'].includes(ext)){
+          const text=String(e.target.result).replace(/^\uFEFF/,'');
+          const rows=text.split(/\r?\n/).map(ln=>{
+            const s=ln.trim();
+            if(s.startsWith('|')) return s.replace(/^\||\|$/g,'').split('|').map(x=>x.trim());
+            return s.split(/[\t,，;；]+/).map(x=>x.trim());
+          }).filter(r=>r.some(c=>c!==''));
+          resolve({format:'文本表格',sheets:[{name:'文本',rows}]});
+        } else if(ext==='docx'){
+          resolve(parseDocxLight(new Uint8Array(e.target.result)));
+        } else reject(new Error('暂不支持的格式: '+ext));
+      }catch(err){ reject(err); }
+    };
+    if(['xlsx','xlsm','xltx','xls','csv','tsv','docx'].includes(ext)) reader.readAsArrayBuffer(file);
+    else reader.readAsText(file,'utf-8');
+  });
 }
 
-// ---------- 结构识别 ----------
-const KW_POINT=['点位','浓度点','水平','level','point','c1','c2','qcl','qcm','qch'];
-const KW_RESULT=['测试结果','测量值','测定值','结果','result','measured','calculated'];
-const KW_NOMINAL=['标称浓度','标称值','理论浓度','nominal','target','浓度'];
-const norm = s=>String(s==null?'':s).trim().toLowerCase();
-
-function detectType(rows){
-  if(!rows||!rows.length) return {type:'empty',headers:[],headerRow:-1};
-  let headerRow=-1,best=0;
-  for(let i=0;i<Math.min(6,rows.length);i++){
-    const row=(rows[i]||[]).map(norm);
-    let score=0;
-    row.forEach(v=>{ if(v && [...KW_POINT,...KW_RESULT,...KW_NOMINAL].some(k=>v.includes(k))) score++; });
-    if(score>best){best=score;headerRow=i;}
-  }
-  const headers = headerRow>=0 ? rows[headerRow].map(x=>String(x).trim()) : rows[0].map(x=>String(x).trim());
-  const joined = headers.map(norm).join(' ');
-  let type='generic';
-  if([...KW_RESULT].some(k=>joined.includes(k)) && [...KW_POINT].some(k=>joined.includes(k))) type='precision_detail';
-  else if([...KW_POINT].some(k=>joined.includes(k)) && [...KW_NOMINAL].some(k=>joined.includes(k))) type='precision_points';
-  else if(joined.includes('选定测量程序')||joined.includes('常规测量程序')) type='linearity_pair';
-  return {type,headers,headerRow,best};
-}
-
-function findCol(headers, kws){
-  for(let i=0;i<headers.length;i++) if(kws.some(k=>norm(headers[i]).includes(k))) return i;
-  return -1;
-}
-
-function parseSheet(sheet){
-  const info = detectType(sheet.rows);
-  const out={name:sheet.name,shape:[sheet.rows.length,Math.max(0,...sheet.rows.map(r=>r.length))],...info,note:''};
-  if(info.type==='precision_detail'){
-    const pc=findCol(info.headers,KW_POINT), vc=findCol(info.headers,KW_RESULT);
-    if(pc<0||vc<0){ out.type='generic';out.note='未找到点位或结果列';return out; }
-    const groups={};
-    const start = info.headerRow>=0?info.headerRow+1:0;
-    for(let i=start;i<sheet.rows.length;i++){
-      const r=sheet.rows[i]; const p=String(r[pc]||'').trim();
-      const v=Number(String(r[vc]||'').replace(/,/g,''));
-      if(p && p!=='undefined' && isFinite(v)){ (groups[p]=groups[p]||[]).push(v); }
-    }
-    out.points=groups; out.nPoints=Object.keys(groups).length;
-  }
-  return out;
-}
-
-// ---------- UI 流程 ----------
-$('drop').onclick = ()=>$('file').click();
-$('drop').ondragover = e=>{e.preventDefault();$('drop').classList.add('over')};
-$('drop').ondragleave = ()=>$('drop').classList.remove('over');
-$('drop').ondrop = e=>{e.preventDefault();$('drop').classList.remove('over'); if(e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0])};
-$('file').onchange = e=>{ if(e.target.files[0]) handleFile(e.target.files[0]); };
-
-async function handleFile(file){
-  try{
-    $('fileinfo').innerHTML='<div class="msg ok">正在读取并识别 '+file.name+' …</div>';
-    const parsed = await readFile(file);
-    if(parsed.note && !parsed.sheets.length){ throw new Error(parsed.note); }
-    workbookSheets = parsed.sheets;
-    detected = {format:parsed.format, sheets: parsed.sheets.map(parseSheet)};
-    $('fileinfo').innerHTML='<div class="filetag">📎 '+file.name+' · '+parsed.format+' · '+parsed.sheets.length+' 个数据表</div>';
-    $('btnInspect').disabled=false;
-    setStep(1);
-  }catch(err){
-    $('fileinfo').innerHTML='<div class="msg err">识别失败：'+err.message+'</div>';
-    $('btnInspect').disabled=true;
-  }
-}
-
-$('btnInspect').onclick = ()=>{
-  if(!detected) return;
-  let html='<div class="msg ok">识别完成，共 '+detected.sheets.length+' 个数据表</div>';
-  html+='<table><thead><tr><th>数据表</th><th>识别类型</th><th>尺寸</th><th>表头行</th><th>说明</th></tr></thead><tbody>';
-  detected.sheets.forEach(s=>{
-    const label={precision_detail:'精密度明细',precision_points:'点位汇总',linearity_pair:'比对配对',generic:'通用表',empty:'空表'}[s.type]||s.type;
-    html+='<tr><td><strong>'+s.name+'</strong></td><td>'+label+'</td><td>'+s.shape.join('×')+'</td><td>'+(s.headerRow>=0?s.headerRow+1:'-')+'</td><td>'+(s.note||(s.nPoints?s.nPoints+' 个点位':'—'))+'</td></tr>';
+function setPrepared(sheets,label){
+  if(!sheets.length){ $('fileinfo').innerHTML='<div class="msg err">未识别到数据表</div>'; return; }
+  state.sheets=sheets.map(parseSheet);
+  state.preparedRows=state.sheets.find(s=>s.type!=='empty'&&s.rows&&s.rows.length>1)?.rows || sheets[0].rows;
+  $('fileinfo').innerHTML='<div class="filetag">📎 '+label+' · '+sheets.length+' 个数据表</div>';
+  let html='<table><thead><tr><th>数据表</th><th>识别类型</th><th>尺寸</th><th>表头行</th><th>说明</th></tr></thead><tbody>';
+  state.sheets.forEach(s=>{
+    const lbl={precision_detail:'精密度明细',precision_points:'点位汇总',linearity_pair:'比对配对',generic:'通用表',empty:'空表'}[s.type]||s.type;
+    html+='<tr><td><strong>'+s.name+'</strong></td><td>'+lbl+'</td><td>'+s.shape.join('×')+'</td><td>'+(s.headerRow>=0?s.headerRow+1:'-')+'</td><td>'+(s.note||(s.nPoints?s.nPoints+' 个点位':'—'))+'</td></tr>';
   });
   html+='</tbody></table>';
-  const detail = detected.sheets.find(s=>s.points);
-  if(detail){
-    html+='<details><summary>查看识别到的原始数据点位</summary><pre>'+JSON.stringify(detail.points,null,2).slice(0,3000)+'</pre></details>';
+  $('inspectResult').innerHTML='<div class="msg ok">识别完成。可进入分析配置，也可直接粘贴数据单独分析。</div>'+html;
+  $('btnInspect').disabled=false; $('btnToAnalysis').disabled=false;
+}
+
+$('drop').onclick=()=>$('file').click();
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};
+$('drop').ondragleave=()=>$('drop').classList.remove('over');
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');if(e.dataTransfer.files[0])handleFile(e.dataTransfer.files[0])};
+$('file').onchange=e=>{if(e.target.files[0])handleFile(e.target.files[0])};
+async function handleFile(file){
+  try{
+    $('fileinfo').innerHTML='<div class="msg ok">正在读取 '+file.name+' …</div>';
+    const parsed=await readFile(file);
+    if(parsed.note&&!parsed.sheets.length) throw new Error(parsed.note);
+    setPrepared(parsed.sheets,file.name+' · '+parsed.format);
+  }catch(err){ $('fileinfo').innerHTML='<div class="msg err">识别失败：'+err.message+'</div>'; }
+}
+$('btnInspect').onclick=()=>{ if(state.sheets.length) $('inspectResult').scrollIntoView({behavior:'smooth'}); };
+$('btnManual').onclick=()=>{
+  const rows=rowsFromText($('manualData').value);
+  if(rows.length<2){ $('inspectResult').innerHTML='<div class="msg err">手动数据至少需要表头和一行数据</div>'; return; }
+  setPrepared([{name:'手动录入',rows}],'手动录入数据');
+};
+$('btnToAnalysis').onclick=()=>{ refreshColumnOptions(); switchTab('analysis'); };
+
+function renderAnalysisDef(){
+  const def=ANALYSIS_DEFS[state.analysisType];
+  $('analysisDesc').innerHTML='<div class="t">'+def.label+'</div><div class="d">'+def.desc+'</div>';
+  $('designFields').innerHTML=def.fields.map(f=>
+    '<div><label>'+f.label+'</label><input id="f_'+f.id+'" type="'+f.type+'" value="'+(f.value||'')+'"></div>'
+  ).join('');
+  $('mapFields').innerHTML=def.columns.map(c=>
+    '<div><label>'+c.label+'</label><select id="m_'+c.id+'"></select></div>'
+  ).join('')+'<div><label>接受标准（可覆盖）</label><input id="criteriaLimit" placeholder="留空使用默认值"></div>';
+  refreshColumnOptions();
+}
+$('analysisType').innerHTML=Object.keys(ANALYSIS_DEFS).map(k=>'<option value="'+k+'">'+ANALYSIS_DEFS[k].label+'</option>').join('');
+$('analysisType').onchange=e=>{ state.analysisType=e.target.value; state.designSummary=''; renderAnalysisDef(); };
+
+function currentRows(){
+  const mode=document.querySelector('input[name="sourceMode"]:checked').value;
+  return mode==='standalone'?state.standaloneRows:state.preparedRows;
+}
+function currentHeaders(){
+  const rows=currentRows();
+  return rows&&rows.length?rows[0].map((h,i)=>String(h||('列'+(i+1))).trim()):[];
+}
+function refreshColumnOptions(){
+  const headers=currentHeaders();
+  ANALYSIS_DEFS[state.analysisType].columns.forEach(c=>{
+    const sel=$('m_'+c.id); if(!sel) return;
+    sel.innerHTML=headers.length?headers.map((h,i)=>'<option value="'+i+'">'+h+'</option>').join(''):'<option value="">无可用列</option>';
+  });
+}
+document.querySelectorAll('input[name="sourceMode"]').forEach(r=>r.onchange=refreshColumnOptions);
+$('btnUseStandalone').onclick=()=>{
+  const rows=rowsFromText($('analysisData').value);
+  if(rows.length<2){ $('designSummary').style.display='block'; $('designSummary').textContent='单独分析数据至少需要表头和一行数据'; return; }
+  state.standaloneRows=rows;
+  document.querySelector('input[value="standalone"]').checked=true;
+  refreshColumnOptions();
+  $('designSummary').style.display='block';
+  $('designSummary').textContent='已解析单独分析数据：'+(rows.length-1)+' 行，'+rows[0].length+' 列。';
+};
+$('btnRecommend').onclick=()=>{
+  const def=ANALYSIS_DEFS[state.analysisType];
+  Object.keys(def.recommend).forEach(k=>{ const el=$('f_'+k); if(el) el.value=def.recommend[k]; });
+  const parts=def.fields.map(f=>(f.label+'：'+($('f_'+f.id)?.value||'—')));
+  state.designSummary='推荐实验方案（'+def.label+'）：'+parts.join('；')+'。';
+  $('designSummary').style.display='block'; $('designSummary').textContent=state.designSummary;
+};
+function readDesign(){
+  const def=ANALYSIS_DEFS[state.analysisType]; const out={};
+  def.fields.forEach(f=>{ const el=$('f_'+f.id); out[f.id]=el?el.value:''; });
+  return out;
+}
+function num(v,d){ const n=Number(v); return isFinite(n)?n:d; }
+function criteriaOverride(){
+  const d=readDesign(); const custom=$('criteriaLimit')?.value||'';
+  const key=state.analysisType; let ov={};
+  if(key==='precision') ov={limit:custom?num(custom,10):num(d.cvLimit,10)};
+  else if(key==='linearity') ov={limit:custom?num(custom,.99):num(d.r2Limit,.99)};
+  else if(key==='method_comparison') ov={limit:custom?num(custom,10):num(d.biasLimit,10)};
+  else if(key==='trueness') ov={limit:custom?num(custom,15):num(d.biasLimit,15)};
+  else if(key==='recovery') ov={limit:custom?[num(custom.split(',')[0],85),num(custom.split(',')[1],115)]:[num(d.low,85),num(d.high,115)]};
+  else if(key==='lod') ov={limit:custom?num(custom,.95):num(d.rateLimit,.95)};
+  else if(key==='interference') ov={limit:custom?num(custom,10):num(d.limit,10)};
+  return ov;
+}
+function colValues(idx){
+  const rows=currentRows(); if(!rows||rows.length<2||idx==null||idx==='') return [];
+  return rows.slice(1).map(r=>r[idx]).filter(v=>v!==''&&v!=null);
+}
+function colText(idx){ return colValues(idx).map(v=>String(v).trim()).filter(Boolean); }
+function colNum(idx){ return colValues(idx).map(v=>Number(String(v).replace(/,/g,''))).filter(isFinite); }
+function mapIdx(id){ const el=$('m_'+id); return el&&el.value!==''?Number(el.value):null; }
+
+function resultTable(headers,rows){ return {headers,rows}; }
+$('btnRun').onclick=()=>{
+  const def=ANALYSIS_DEFS[state.analysisType]; const d=readDesign();
+  let result=null, table={headers:[],rows:[]};
+  if(state.analysisType==='precision'){
+    const groups={}; const g=colText(mapIdx('group')), v=colNum(mapIdx('value'));
+    if(!g.length||!v.length){ $('designSummary').style.display='block'; $('designSummary').textContent='请指定有效的点位列与结果列'; return; }
+    for(let i=0;i<Math.min(g.length,v.length);i++) (groups[g[i]]=groups[g[i]]||[]).push(v[i]);
+    result=Stats.precision(groups);
+    table=resultTable(['点位','n','均值','SD','CV%'],Object.entries(result.levels).map(([k,x])=>[k,x.n,x.mean,x.sd,x.cv_pct]));
+  } else if(state.analysisType==='linearity'){
+    result=Stats.linearity(colNum(mapIdx('x')),colNum(mapIdx('y')));
+    if(result.error){ $('designSummary').style.display='block'; $('designSummary').textContent=result.error; return; }
+    const l=result.linear; table=resultTable(['指标','数值'],[['样本数',l.n],['斜率',l.slope],['截距',l.intercept],['R²',l.r_squared]]);
+  } else if(state.analysisType==='method_comparison'){
+    result=Stats.deming(colNum(mapIdx('x')),colNum(mapIdx('y')));
+    if(result.error){ $('designSummary').style.display='block'; $('designSummary').textContent=result.error; return; }
+    table=resultTable(['指标','数值'],[['样本数',result.n],['斜率',result.result.slope],['截距',result.result.intercept],['相对偏倚%',result.mean_bias_pct],['Pearson r',result.pearson_r],['LoA 下限',result.bland_altman.loa_lower],['LoA 上限',result.bland_altman.loa_upper]]);
+  } else if(state.analysisType==='trueness'){
+    result=Stats.trueness(colNum(mapIdx('y')),num(d.target,0));
+    if(result.error){ $('designSummary').style.display='block'; $('designSummary').textContent=result.error; return; }
+    table=resultTable(['指标','数值'],[['n',result.n],['均值',result.mean],['SD',result.sd],['靶值',result.target],['偏倚',result.bias],['相对偏倚%',result.bias_pct],['t 统计量',result.t_statistic]]);
+  } else if(state.analysisType==='recovery'){
+    result=Stats.recovery(colNum(mapIdx('y')),colNum(mapIdx('x')));
+    if(result.error){ $('designSummary').style.display='block'; $('designSummary').textContent=result.error; return; }
+    table=resultTable(['序号','回收率%'],result.recovery_pct_each.map((v,i)=>[i+1,v]));
+    table.rows.push(['平均回收率%',result.mean_recovery_pct]);
+  } else if(state.analysisType==='lod'){
+    result=Stats.lobLodLoq(colNum(mapIdx('x')),colNum(mapIdx('y')),num(d.lowLevel,0),num(d.teGoal,.2));
+    if(result.error){ $('designSummary').style.display='block'; $('designSummary').textContent=result.error; return; }
+    table=resultTable(['指标','数值'],[['空白均值',result.blank_mean],['空白SD',result.blank_sd],['LoB',result.LoB],['低浓度均值',result.low_mean],['低浓度SD',result.low_sd],['LoD',result.LoD],['低浓度检出率',result.detection_rate_at_low],['总误差%',result.total_error_pct],['LoQ 估算',result.LoQ_estimate]]);
+  } else if(state.analysisType==='interference'){
+    result=Stats.interference(colNum(mapIdx('y')),colNum(mapIdx('x')));
+    if(result.error){ $('designSummary').style.display='block'; $('designSummary').textContent=result.error; return; }
+    table=resultTable(['指标','数值'],[['对照均值',result.control_mean],['干扰样本均值',result.test_mean],['干扰率%',result.interference_pct],['绝对偏倚',result.absolute_bias]]);
   }
-  $('inspectResult').innerHTML=html;
-  $('fmtBadge').textContent=detected.format;
-  $('panel2').style.display='block';
-  $('btnAnalyze').disabled=false;
-  setStep(2);
-  $('panel2').scrollIntoView({behavior:'smooth',block:'start'});
+  const verdict=Stats.judge(def.key,result,criteriaOverride());
+  state.result=result; state.verdict=verdict; state.resultHeaders=table.headers; state.resultRows=table.rows;
+  state.designSummary=state.designSummary||('实验方案：'+def.fields.map(f=>f.label+'='+(d[f.id]||'—')).join('；'));
+  renderResult(def);
+  $('tabResult').disabled=false; $('tabReport').disabled=false; switchTab('result');
+};
+function renderResult(){
+  $('resultMethod').textContent=state.result.method||'确定性统计';
+  const passed=state.verdict.overall_pass;
+  let html='<div class="msg '+(passed?'ok':'warn')+'">判定结论：<strong>'+state.verdict.status+'</strong> · 接受标准：'+state.verdict.standard+'</div>';
+  html+='<div class="msg info">'+state.designSummary+'</div>';
+  html+='<table><thead><tr>'+state.resultHeaders.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>';
+  state.resultRows.forEach(r=>{ html+='<tr>'+r.map(c=>'<td>'+(c==null?'—':c)+'</td>').join('')+'</tr>'; });
+  html+='</tbody></table>';
+  if(state.result.note) html+='<div class="msg warn">'+state.result.note+'</div>';
+  $('resultBox').innerHTML=html;
+}
+$('btnToReport').onclick=()=>switchTab('report');
+
+$('templateSelect').innerHTML=Report.TEMPLATES.map(t=>'<option value="'+t.id+'">'+t.name+'（'+t.framework+'）</option>').join('');
+document.querySelectorAll('input[name="tplMode"]').forEach(r=>r.onchange=()=>{
+  const mode=document.querySelector('input[name="tplMode"]:checked').value;
+  $('builtinBox').style.display=mode==='builtin'?'block':'none';
+  $('uploadBox').style.display=mode==='upload'?'block':'none';
+});
+$('templateFile').onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const reader=new FileReader();
+  reader.onload=ev=>{ state.templateBytes=new Uint8Array(ev.target.result); state.templateName=f.name; $('templateInfo').textContent='已上传模板：'+f.name; };
+  reader.readAsArrayBuffer(f);
+};
+$('rDate').value=new Date().toISOString().slice(0,10);
+function buildReportContext(){
+  const def=ANALYSIS_DEFS[state.analysisType]; const d=readDesign();
+  const designRows=def.fields.map(f=>[f.label,d[f.id]||'—']);
+  const summary='统计方法：'+(state.result.method||'确定性统计')+'；判定：'+state.verdict.status+'；标准：'+state.verdict.standard+'。';
+  return {
+    title:def.label+'验证报告',
+    product_name:$('rProduct').value||'待分析产品', model:$('rModel').value||'—',
+    framework:$('rFramework').value, methodology:$('rMethod').value||'—',
+    lot:$('rLot').value||'—', report_no:$('rNo').value||'—',
+    prepared_by:$('rBy').value||'—', reviewed_by:$('rReview').value||'—',
+    date:$('rDate').value||new Date().toISOString().slice(0,10),
+    analysis_name:def.label, analysis_method:state.result.method||'确定性统计',
+    design_summary:state.designSummary||'', design_rows:designRows,
+    result_summary:summary, verdict_status:state.verdict.status,
+    verdict_standard:state.verdict.standard,
+    resultHeaders:state.resultHeaders, resultRows:state.resultRows,
+    designRows:designRows, appendTables:$('appendTables').checked,
+    disclaimer:DISCLAIMER
+  };
+}
+$('btnGenerate').onclick=()=>{
+  try{
+    if(!state.result){ $('reportMsg').innerHTML='<div class="msg err">请先完成统计分析与判定</div>'; return; }
+    const ctx=buildReportContext();
+    const mode=document.querySelector('input[name="tplMode"]:checked').value;
+    let bytes;
+    if(mode==='builtin') bytes=Report.buildBuiltinDocx($('templateSelect').value,ctx);
+    else {
+      if(!state.templateBytes){ $('reportMsg').innerHTML='<div class="msg err">请先上传 .docx 模板</div>'; return; }
+      bytes=Report.fillDocxTemplate(state.templateBytes,ctx);
+    }
+    if($('downloadReport').href) URL.revokeObjectURL($('downloadReport').href);
+    const blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+    const a=$('downloadReport'); a.href=URL.createObjectURL(blob);
+    a.download='方法学验证报告_'+(ctx.product_name||'产品')+'_'+ctx.date+'.docx';
+    a.style.display='inline-flex';
+    $('reportMsg').innerHTML='<div class="msg ok">报告已生成，可点击“下载报告 .docx”。模板来源：'+(mode==='builtin'?'内置模板':state.templateName)+'</div>';
+  }catch(err){ $('reportMsg').innerHTML='<div class="msg err">报告生成失败：'+err.message+'</div>'; }
 };
 
-function runAnalysis(){
-  const valid = (detected.sheets||[]).filter(s=>s.points && s.nPoints>0);
-  if(!valid.length){ $('analysisResult').innerHTML='<div class="msg err">未识别到可分析的精密度明细数据。请确保数据含「点位」与「测试结果」两列。</div>'; return; }
-  let html='';
-  analysisResult={};
-  valid.forEach(sheet=>{
-    const res = Stats.precision(sheet.points);
-    analysisResult[sheet.name]=res;
-    const verdict = Stats.judge('precision',res);
-    html+='<h3 style="font-size:14px;margin:18px 0 10px">'+sheet.name+' · 精密度分析</h3>';
-    html+='<table><thead><tr><th>点位</th><th>n</th><th>均值</th><th>SD</th><th>CV%</th></tr></thead><tbody>';
-    for(const p in res.levels||{}){
-      const lv=res.levels[p];
-      html+='<tr><td><strong>'+p+'</strong></td><td>'+lv.n+'</td><td>'+lv.mean+'</td><td>'+lv.sd+'</td><td>'+lv.cv_pct+'</td></tr>';
-    }
-    html+='</tbody></table>';
-    const maxCv = (verdict.levels||[]).reduce((m,x)=>Math.max(m, typeof x.value==='number'?x.value:0),0);
-    html+='<div class="msg '+(verdict.overall_pass?'ok':'warn')+'">接受标准判定：<strong>'+verdict.status+'</strong> · '+verdict.standard+'（最大 CV '+maxCv+'%）</div>';
-  });
-  $('analysisResult').innerHTML=html;
-  // 下载按钮
-  if(!$('dlBtn')){
-    const b=document.createElement('button'); b.id='dlBtn'; b.className='btn2 ghost'; b.textContent='下载分析结果 CSV';
-    b.onclick=downloadCSV; $('analysisResult').appendChild(b);
-  }
-  setStep(4);
-  $('analysisResult').scrollIntoView({behavior:'smooth',block:'start'});
-}
-
-$('btnAnalyze').onclick = ()=>{ $('panel3').style.display='block'; $('btnRun').click(); };
-$('btnRun').onclick = runAnalysis;
-
-function downloadCSV(){
-  let csv='\ufeff数据表,点位,n,均值,SD,CV%\n';
-  for(const name in analysisResult){
-    const res=analysisResult[name];
-    for(const p in res.levels||{}){ const l=res.levels[p]; csv+=`${name},${p},${l.n},${l.mean},${l.sd},${l.cv_pct}\n`; }
-  }
-  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
-  a.download='方法学验证分析结果_'+new Date().toISOString().slice(0,10)+'.csv';
-  a.click(); URL.revokeObjectURL(a.href);
-}
+renderAnalysisDef();
 </script>
 </body>
 </html>

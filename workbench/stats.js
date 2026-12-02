@@ -140,6 +140,7 @@
     recovery: { metric: 'mean_recovery_pct', op: 'between', limit: [85, 115], label: '平均回收率', unit: '%' },
     lod: { metric: 'detection_rate_at_low', op: '>=', limit: 0.95, label: '低浓度检出率' },
     specificity: { metric: 'abs(interference_pct)', op: '<=', limit: 10, label: '干扰率绝对值', unit: '%' },
+    method_comparison: { metric: 'abs_bias_pct', op: '<=', limit: 10, label: '方法学比对相对偏倚', unit: '%' },
   };
 
   function getPath(obj, path) {
@@ -154,13 +155,15 @@
     if (op === '>=') return v >= limit; if (op === '>') return v > limit;
     if (op === 'between') return v >= limit[0] && v <= limit[1]; return false;
   }
-  function judge(itemKey, result) {
-    const crit = CRITERIA[itemKey];
-    if (!crit) return { item: itemKey, status: '未判定' };
+  function judge(itemKey, result, overrides) {
+    const base = CRITERIA[itemKey];
+    if (!base && !overrides) return { item: itemKey, status: '未判定' };
+    const crit = Object.assign({}, base || {}, overrides || {});
+    if (!crit.metric) return { item: itemKey, status: '未判定' };
     // 自动解包: 线性结果外层含 linear 字段时取内层
     if (itemKey === 'linearity' && result && result.linear) result = result.linear;
     // Deming 结果用 mean_bias_pct 生成 bias_pct
-    if (itemKey === 'trueness' && result && result.bias_pct == null && result.mean_bias_pct != null) {
+    if (result && result.bias_pct == null && result.mean_bias_pct != null) {
       result = Object.assign({}, result, { bias_pct: result.mean_bias_pct });
     }
     if (itemKey === 'precision' && result.levels) {
